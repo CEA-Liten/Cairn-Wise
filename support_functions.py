@@ -181,14 +181,17 @@ def add_all_transmissions(problem,n_countries,countries_list, carrier, RTE_trans
                     trans.set_setting_value('MaxPower', -1e3)
                     trans.set_setting_value('Efficiency', 0.80)
                     trans.add_port('PortB1',carrier, variable = "PowerOut", direction = 'DATAEXCHANGE')
+                    print('here')
                     if mode == 'energy' and energy_trans:
                         # link between transmission and manualobjective
                         problem.add_link(trans.get_port('PortB1'),problem.get_bus('ManualObjective#1'))
                         trans.get_port('PortB1').setting_values = {'Coeff': 0.0001, 'Variable': 'PowerOut'}
+                        # print('added transmission costs to objective')
                     elif mode == 'capacity' and energy_trans:
                         # link between transmission and manualobjective
                         problem.add_link(trans.get_port('PortB1'),problem.get_bus('ConstraintEnergy'))
                         trans.get_port('PortB1').setting_values = {'Coeff': 0.0001, 'Variable': 'PowerOut'}
+                        # print('added transmission costs to constraint')
                     elif mode == 'lexicographic' and energy_trans:
                         problem.add_link(trans.get_port('PortB1'),problem.get_bus('ObjectiveEnergy'))
                         trans.get_port('PortB1').setting_values = {'Coeff': 0.0001, 'Variable': 'PowerOut'}
@@ -321,23 +324,12 @@ def add_new_country(problem, country_name, no_country, mode = 'unmet',ports=True
         # link totunmet to manualobj
         problem.add_link(myTotUnmet.get_port("PortT0"),  multiobj)
         multiobj.set_setting_value('CommoMaxVariable', 1)
-    
-    elif mode == 'lexicographic':
-        myNotCov.get_port("PortT0").set_setting_value('Variable', 'MaxFlow')
-        myNotCov.get_port('PortT1').set_setting_value('Variable', 'GridFlow')
-        problem.add_link(myNotCov.get_port("PortT0"), multiobj2)
-        problem.add_link(myNotCov.get_port("PortT1"), multiobj1)
 
     # ------------------------------------------------------------------
     # COEFFICIENTS
     # ------------------------------------------------------------------
-    if mode in ("standard", "v5"):
-        myDemand.get_port("PortB0").set_setting_value("Coeff", "-0.25")
-        myDemand.get_port("PortT0").set_setting_value("Coeff", "-0.1")
-        mySto.get_port("PortR0").set_setting_value("Coeff", "-0.1")
-    else:
-        myDemand.get_port("PortT1").set_setting_value("Coeff", "-10")
-        mySto.get_port("PortR0").set_setting_value("Coeff", "1")
+    myDemand.get_port("PortT1").set_setting_value("Coeff", "-10")
+    mySto.get_port("PortR0").set_setting_value("Coeff", "1")
 
     myCurt.get_port("PortR0").set_setting_value("Coeff", "-1")
 

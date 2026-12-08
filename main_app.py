@@ -668,7 +668,7 @@ def build_and_run_model(base_model_file, step_type, time_series_file, pb_data_fi
                 ec_elec = problem.get_energy_carrier("Electricity#1")
                 if transmission_constraint!=0:
                     add_all_transmissions(problem,len(countries_list),countries_list, problem.get_energy_carrier('Electricity#1'), RTE_trans = False, transmission_costs = 8760*transmission_constraint, neighbours_only=True,
-                                    mode = step_type, energy_trans = False)
+                                    mode = step_type, energy_trans = True)
                 else: 
                     problem.remove_bus(problem.get_bus('TransmissionCosts'))
             

@@ -130,7 +130,7 @@ def trace_model_params_generic(file_path, model_id, params, trace_file):
             if write_header:
                 writer.writeheader()
             writer.writerow(row)
-        st.info("📌 Trace updated")
+        # st.info("📌 Trace updated")
     else:
         st.info("ℹ️ Parameters already logged. Skipping duplicate trace.")
 
